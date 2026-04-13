@@ -1,0 +1,258 @@
+/* Table */
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.users-table thead tr {
+    background: #4a5a1e;
+}
+
+.users-table thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.users-table tbody tr {
+    border-bottom: 1px solid #c8c4a8;
+    transition: background 0.15s;
+}
+
+.users-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background: #f0ece0;
+}
+
+.users-table tbody td {
+    padding: 13px 16px;
+    color: #3a3a2a;
+    vertical-align: middle;
+}
+
+/* Column specific */
+.td-no     { color: #7a7a6a; width: 60px; }
+.td-id     { font-weight: 600; color: #4a5a1e; white-space: nowrap; }
+.td-username { font-weight: 500; }
+.td-name   { font-weight: 500; }
+.td-position { color: #5a5a4a; }
+.td-role   { color: #5a5a4a; }
+.td-date   { color: #7a7a6a; white-space: nowrap; }
+.td-action { width: 50px; text-align: center; }
+
+/* Active badge */
+.badge-active {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #4a5a1e;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* Action button */
+.action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: none;
+    border: 1px solid #c8c4a8;
+    color: #5a5a4a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.action-btn:hover {
+    background: #4a5a1e;
+    color: white;
+    border-color: #4a5a1e;
+}
+
+/* Empty / loading */
+.empty-cell {
+    text-align: center;
+    padding: 40px 16px;
+    color: #7a7a6a;
+    font-size: 14px;
+}
+
+.loading-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #4a5a1e;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-top: 1px solid #c8c4a8;
+    background: #f5f2ea;
+}
+
+.pagination-info {
+    font-size: 13px;
+    color: #7a7a6a;
+}
+
+.pagination-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: #f5f2ea;
+    border: 1px solid #c8c4a8;
+    color: #4a5a1e;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #4a5a1e;
+    color: white;
+    border-color: #4a5a1e;
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Error */
+.error-msg {
+    color: #c0392b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Spinner */
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   Dark mode — use plain .dark (not :global(.dark))
+   because this is an external CSS file, not scoped Vue styles
+   ============================================================ */
+
+.dark .users-table thead tr {
+    background: #2d4a0e;
+}
+
+.dark .users-table thead th {
+    color: #ffffff;
+}
+
+.dark .users-table tbody tr {
+    border-bottom: 1px solid #2a3347;
+}
+
+/* Dark mode default row bg — handled by parent */
+.dark .users-table tbody td {
+    color: #ffffff;
+}
+
+/* Column overrides — all white in dark mode */
+.dark .td-no     { color: #ffffff; }
+.dark .td-id     { color: #ffffff; }
+.dark .td-username { color: #ffffff; }
+.dark .td-name   { color: #ffffff; }
+.dark .td-position { color: #ffffff; }
+.dark .td-role   { color: #ffffff; }
+.dark .td-date   { color: #ffffff; }
+
+/* Hover — revert to light mode colors */
+.dark .users-table tbody tr:hover {
+    background: #f0ece0;
+}
+
+.dark .users-table tbody tr:hover td { color: #3a3a2a; }
+.dark .users-table tbody tr:hover .td-no   { color: #7a7a6a; }
+.dark .users-table tbody tr:hover .td-id   { color: #4a5a1e; }
+.dark .users-table tbody tr:hover .td-position,
+.dark .users-table tbody tr:hover .td-role { color: #5a5a4a; }
+.dark .users-table tbody tr:hover .td-date { color: #7a7a6a; }
+
+/* Badge */
+.dark .badge-active {
+    background: #2d4a0e;
+    color: #ffffff;
+}
+
+/* Action button */
+.dark .action-btn {
+    border-color: #2a3347;
+    color: #ffffff;
+}
+
+.dark .action-btn:hover {
+    background: #2d4a0e;
+    color: #ffffff;
+    border-color: #2d4a0e;
+}
+
+/* Pagination */
+.dark .pagination {
+    background: #161b27;
+    border-top: 1px solid #2a3347;
+}
+
+.dark .pagination-info {
+    color: #64748b;
+}
+
+.dark .page-btn {
+    background: #1e2535;
+    border-color: #2a3347;
+    color: #a3b87a;
+}
+
+.dark .page-btn:hover:not(:disabled) {
+    background: #2d4a0e;
+    border-color: #2d4a0e;
+    color: white;
+}
+
+/* Empty / loading */
+.dark .empty-cell {
+    color: #64748b;
+}
+
+.dark .loading-wrap {
+    color: #a3b87a;
+}
+
+/* Table wrap */
+.dark .table-wrap {
+    background: #1e2535;
+    border-color: #2a3347;
+}
